@@ -25,7 +25,7 @@ interface TrackerDao {
     suspend fun addWorkout(workout: Workout)
 
     @Delete
-    suspend fun deleteWorkout(workout)
+    suspend fun deleteWorkout(workout: Workout)
 
     @Query("SELECT * FROM WorkoutSets ORDER BY id DESC")
     fun getSets(): Flow<List<WorkoutSet>>
