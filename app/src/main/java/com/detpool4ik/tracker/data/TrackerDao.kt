@@ -6,30 +6,33 @@ import androidx.room.Insert
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
-// DAO — методы чтения и записи в базу.
+// DAO содержит все запросы к базе в одном месте.
 @Dao
 interface TrackerDao {
     @Query("SELECT * FROM Exercises ORDER BY name")
     fun getExercises(): Flow<List<Exercise>>
 
-    @Insert suspend fun addExercise(exercise: Exercise)
-    @Delete suspend fun deleteExercise(exercise)
+    @Insert
+    suspend fun addExercise(exercise: Exercise)
+
+    @Delete
+    suspend fun deleteExercise(exercise: Exercise)
 
     @Query("SELECT * FROM Workouts ORDER BY date DESC, id DESC")
     fun getWorkouts(): Flow<List<Workout>>
 
-    @Insert suspend fun addWorkout(workout: Workout)
-    @Delete suspend fun deleteWorkout(workout)
+    @Insert
+    suspend fun addWorkout(workout: Workout)
 
-    @Query("""
-        SELECT s.id, s.workoutId, s.exerciseId, e.name, s.weight, s.reps
-        FROM WorkoutSets AS s
-        JOIN Exercises AS e ON s.exerciseId = e.id
-        ORDER BY s.id DESC
-    """)
-    fun getSets(): Flow<List<SetWithExercise>>
+    @Delete
+    suspend fun deleteWorkout(workout)
 
-    @Insert suspend fun addSet(set: WorkoutSet)
-    @Query("DELETE FROM WorkoutSets WHERE id = :id")
-    suspend fun deleteSet(id: Long)
+    @Query("SELECT * FROM WorkoutSets ORDER BY id DESC")
+    fun getSets(): Flow<List<WorkoutSet>>
+
+    @Insert
+    suspend fun addSet(set: WorkoutSet)
+
+    @Delete
+    suspend fun deleteSet(set: WorkoutSet)
 }
